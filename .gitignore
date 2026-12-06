@@ -1,0 +1,20 @@
+# Environment variables
+.env
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Local ChromaDB persistent storage, ONNX model cache & analytics logs
+chroma_db/
+.model_cache/
+logs/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
