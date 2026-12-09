@@ -34,7 +34,7 @@ from fastapi import (
     status,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, RedirectResponse
 from pydantic import BaseModel, Field, field_validator
 
 from analytics import AnalyticsStore
@@ -253,6 +253,12 @@ app.add_middleware(
 # =====================================================================
 # ENDPOINT SISTEM & CHAT UTAMA
 # =====================================================================
+@app.get("/", include_in_schema=False)
+async def root_redirect() -> RedirectResponse:
+    """Mengarahkan pengunjung URL utama (/) otomatis ke halaman dokumentasi /docs."""
+    return RedirectResponse(url="/docs")
+
+
 @app.get("/health", tags=["System"])
 async def health_check(request: Request) -> Dict[str, Any]:
     """Memeriksa status kesiapan server, ChromaDB, cache, memori sesi, dan konfigurasi."""
